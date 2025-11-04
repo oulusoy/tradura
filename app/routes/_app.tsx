@@ -5,7 +5,7 @@ import { Outlet, useLoaderData, Form, NavLink, redirect } from 'react-router';
 import type { Route } from './+types/_app';
 import { requireAuth, getUserPermissions } from '~/auth.server';
 import { canAccess } from '~/utils/permissions';
-import { LogOut, Package, Users, Settings, Warehouse } from 'lucide-react';
+import { LogOut, Package, Users, Settings, Warehouse, Package2 } from 'lucide-react';
 
 export async function loader({ request }: Route.LoaderArgs) {
     const user = await requireAuth(request);
@@ -25,10 +25,11 @@ export default function AppLayout({ loaderData }: Route.ComponentProps) {
     const { user, permissions } = loaderData;
 
     const navItems = [
-        { to: '/', icon: Package, label: 'Bestellungen', permission: 'bestellungen' },
+        { to: '/', icon: Package, label: 'Bestellungen', permission: 'order' },
+        { to: '/product', icon: Package2, label: 'Product', permission: 'product' },
         { to: '/lager', icon: Warehouse, label: 'Lager', permission: 'lager' },
-        { to: '/kunden', icon: Users, label: 'Kunden', permission: 'kunden' },
-        { to: '/mitarbeiter', icon: Users, label: 'Mitarbeiter', permission: 'mitarbeiter' },
+        { to: '/kunden', icon: Users, label: 'Kunden', permission: 'customer' },
+        { to: '/mitarbeiter', icon: Users, label: 'Mitarbeiter', permission: 'employee' },
         { to: '/einstellungen', icon: Settings, label: 'Einstellungen', permission: 'einstellungen' }
     ];
 

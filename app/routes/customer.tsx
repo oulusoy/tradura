@@ -2,12 +2,12 @@
 // app/routes/kunden.tsx
 // ============================================
 import { useLoaderData } from 'react-router';
-import type { Route } from './+types/kunden';
+import type { Route } from './+types/customer';
 import { requirePermission } from '~/auth.server';
 import { Building2, Mail, Phone } from 'lucide-react';
 
 export async function loader({ request }: Route.LoaderArgs) {
-    const user = await requirePermission(request, 'kunden');
+    const user = await requirePermission(request, 'customer');
 
     // Demo-Daten
     const customers = [
@@ -20,7 +20,7 @@ export async function loader({ request }: Route.LoaderArgs) {
     return { user, customers };
 }
 
-export default function Kunden({ loaderData }: Route.ComponentProps) {
+export default function Customer({ loaderData }: Route.ComponentProps) {
     const { customers } = loaderData;
 
     return (

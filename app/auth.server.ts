@@ -22,11 +22,11 @@ export interface User {
 }
 
 export const PERMISSIONS: Record<Role, string[]> = {
-    [ROLES.ADMIN]: ['bestellungen', 'lager', 'kunden', 'mitarbeiter', 'einstellungen'],
-    [ROLES.MANAGER]: ['bestellungen', 'lager', 'kunden', 'mitarbeiter'],
-    [ROLES.VERKAUF]: ['bestellungen', 'kunden'],
-    [ROLES.LAGER]: ['lager', 'bestellungen'],
-    [ROLES.READONLY]: ['bestellungen', 'kunden', 'lager']
+    [ROLES.ADMIN]: ['order', 'lager', 'customer', 'mitarbeiter', 'einstellungen', 'product'],
+    [ROLES.MANAGER]: ['order', 'lager', 'customer', 'mitarbeiter', 'product'],
+    [ROLES.VERKAUF]: ['order', 'customer'],
+    [ROLES.LAGER]: ['lager', 'order'],
+    [ROLES.READONLY]: ['order', 'customer', 'lager']
 };
 
 // Demo Users (In Produktion: Datenbank)

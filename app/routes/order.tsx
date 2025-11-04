@@ -2,12 +2,12 @@
 // app/routes/bestellungen.tsx
 // ============================================
 import { useLoaderData } from 'react-router';
-import type { Route } from './+types/bestellungen';
+import type { Route } from './+types/order';
 import { requirePermission } from '~/auth.server';
 import { Package, Clock, CheckCircle, XCircle } from 'lucide-react';
 
 export async function loader({ request }: Route.LoaderArgs) {
-    const user = await requirePermission(request, 'bestellungen');
+    const user = await requirePermission(request, 'order');
 
     // Demo-Daten
     const orders = [
@@ -34,7 +34,7 @@ const statusColors = {
     storniert: 'bg-red-100 text-red-800'
 };
 
-export default function Bestellungen({ loaderData }: Route.ComponentProps) {
+export default function Order({ loaderData }: Route.ComponentProps) {
     const { orders } = loaderData;
 
     return (

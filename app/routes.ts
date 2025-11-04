@@ -11,8 +11,9 @@ export default [
 
     // Protected Routes mit Layout
     layout('./routes/_app.tsx', [
-        index('./routes/bestellungen.tsx'),
+        index('./routes/order.tsx'),
         route('lager', './routes/lager.tsx'),
-        route('kunden', './routes/kunden.tsx'),
+        route('customer', './routes/customer.tsx'),
+        route('product', './routes/product.tsx'),
     ])
 ] satisfies RouteConfig;
