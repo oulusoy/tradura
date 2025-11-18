@@ -16,6 +16,10 @@ A modern, production-ready template for building full-stack React applications u
 
 ## Getting Started
 
+### Node Version
+
+Node 20
+
 ### Installation
 
 Install the dependencies:

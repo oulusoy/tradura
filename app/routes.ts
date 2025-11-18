@@ -15,5 +15,9 @@ export default [
         route('lager', './routes/lager.tsx'),
         route('customer', './routes/customer.tsx'),
         route('product', './routes/product.tsx'),
+
+        route('personal', './routes/staff.tsx', [
+            route('create', './routes/action/staff.create.tsx')
+        ]),
     ])
 ] satisfies RouteConfig;

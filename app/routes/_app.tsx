@@ -5,7 +5,7 @@ import { Outlet, useLoaderData, Form, NavLink, redirect } from 'react-router';
 import type { Route } from './+types/_app';
 import { requireAuth, getUserPermissions } from '~/auth.server';
 import { canAccess } from '~/utils/permissions';
-import { LogOut, Package, Users, Settings, Warehouse, Package2 } from 'lucide-react';
+import { LogOut, Package, Users, Settings, Warehouse, Package2, PersonStanding } from 'lucide-react';
 
 export async function loader({ request }: Route.LoaderArgs) {
     const user = await requireAuth(request);
@@ -30,7 +30,8 @@ export default function AppLayout({ loaderData }: Route.ComponentProps) {
         { to: '/lager', icon: Warehouse, label: 'Lager', permission: 'lager' },
         { to: '/kunden', icon: Users, label: 'Kunden', permission: 'customer' },
         { to: '/mitarbeiter', icon: Users, label: 'Mitarbeiter', permission: 'employee' },
-        { to: '/einstellungen', icon: Settings, label: 'Einstellungen', permission: 'einstellungen' }
+        { to: '/einstellungen', icon: Settings, label: 'Einstellungen', permission: 'einstellungen' },
+        { to: '/personal', icon: PersonStanding, label: 'Personal', permission: 'staff' }
     ];
 
     return (
@@ -47,21 +48,20 @@ export default function AppLayout({ loaderData }: Route.ComponentProps) {
 
                 <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
                     {navItems.map(item =>
-                            canAccess(permissions, item.permission) && (
-                                <NavLink
-                                    key={item.to}
-                                    to={item.to}
-                                    end={item.to === '/'}
-                                    className={({ isActive }) =>
-                                        `flex items-center space-x-3 px-4 py-3 rounded-lg transition ${
-                                            isActive ? 'bg-indigo-800' : 'hover:bg-indigo-800'
-                                        }`
-                                    }
-                                >
-                                    <item.icon className="w-5 h-5" />
-                                    <span>{item.label}</span>
-                                </NavLink>
-                            )
+                        canAccess(permissions, item.permission) && (
+                            <NavLink
+                                key={item.to}
+                                to={item.to}
+                                end={item.to === '/'}
+                                className={({ isActive }) =>
+                                    `flex items-center space-x-3 px-4 py-3 rounded-lg transition ${isActive ? 'bg-indigo-800' : 'hover:bg-indigo-800'
+                                    }`
+                                }
+                            >
+                                <item.icon className="w-5 h-5" />
+                                <span>{item.label}</span>
+                            </NavLink>
+                        )
                     )}
                 </nav>
 

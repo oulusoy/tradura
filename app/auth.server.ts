@@ -3,6 +3,23 @@
 // app/auth.server.ts - Server-side Auth Logic
 // ============================================
 import { redirect } from 'react-router';
+import { DynamoDBClient, PutItemCommand } from "@aws-sdk/client-dynamodb";
+import {
+    CognitoIdentityProviderClient,
+    AdminCreateUserCommand,
+    AdminSetUserPasswordCommand
+} from "@aws-sdk/client-cognito-identity-provider";
+
+const dynamoClient = new DynamoDBClient({
+    region: "eu-central-1",
+    endpoint: process.env.DYNAMO_ENDPOINT || "http://dynamodb-local:8000",
+});
+
+const cognitoClient = new CognitoIdentityProviderClient({
+    region: "eu-central-1",
+    endpoint: "http://localhost:9229",
+    credentials: { accessKeyId: "test", secretAccessKey: "test" }
+});
 
 export const ROLES = {
     ADMIN: 'admin',
@@ -11,6 +28,50 @@ export const ROLES = {
     LAGER: 'lager',
     READONLY: 'readonly'
 } as const;
+
+export async function createUserInCognito(
+    username: string,
+    password: string,
+    role: Role,
+    name: string
+) {
+    try {
+        const createUserResult = await cognitoClient.send(
+            new AdminCreateUserCommand({
+                UserPoolId: "local_6tFUU2BH", // TODO process.env.COGNITO_USER_POOL_ID!,
+                Username: username,
+                UserAttributes: [
+                    { Name: 'custom:role', Value: role },
+                    { Name: 'name', Value: name }
+                ],
+                MessageAction: 'SUPPRESS' // Keine E-Mail senden
+            })
+        );
+
+        await cognitoClient.send(
+            new AdminSetUserPasswordCommand({
+                UserPoolId: "local_6tFUU2BH",
+                Username: username,
+                Password: password,
+                Permanent: true
+            })
+        );
+
+        const sub = createUserResult.User?.Username || username; // oder User.Attributes.find(a => a.Name==='sub')?.Value
+
+        return {
+            success: true,
+            user: { username, sub, role, name }
+        };
+    } catch (error: any) {
+        console.error("Error creating user in Cognito:", error);
+        return {
+            success: false,
+            error: error.message || "Unknown error"
+        };
+    }
+}
+
 
 export type Role = typeof ROLES[keyof typeof ROLES];
 
@@ -22,7 +83,7 @@ export interface User {
 }
 
 export const PERMISSIONS: Record<Role, string[]> = {
-    [ROLES.ADMIN]: ['order', 'lager', 'customer', 'mitarbeiter', 'einstellungen', 'product'],
+    [ROLES.ADMIN]: ['order', 'lager', 'customer', 'mitarbeiter', 'einstellungen', 'product', 'staff'],
     [ROLES.MANAGER]: ['order', 'lager', 'customer', 'mitarbeiter', 'product'],
     [ROLES.VERKAUF]: ['order', 'customer'],
     [ROLES.LAGER]: ['lager', 'order'],
@@ -100,3 +161,4 @@ export async function requirePermission(request: Request, permission: string) {
     }
     return user;
 }
+
